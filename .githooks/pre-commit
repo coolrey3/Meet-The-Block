@@ -1,0 +1,54 @@
+#!/bin/bash
+#
+# Pre-commit hook for Meet The Block
+# Runs code quality checks before allowing commits
+#
+# To install: cp .githooks/pre-commit .git/hooks/pre-commit && chmod +x .git/hooks/pre-commit
+# Or run: git config core.hooksPath .githooks
+
+set -e
+
+echo "Running pre-commit checks..."
+
+# Check if composer dependencies are installed
+if [ ! -d "vendor" ]; then
+    echo "❌ Vendor directory not found. Run 'composer install' first."
+    exit 1
+fi
+
+# Get list of staged PHP files
+STAGED_FILES=$(git diff --cached --name-only --diff-filter=ACM | grep '\.php$' || true)
+
+if [ -z "$STAGED_FILES" ]; then
+    echo "✅ No PHP files to check"
+    exit 0
+fi
+
+echo "Checking ${#STAGED_FILES[@]} PHP files..."
+
+# Run PHP syntax check
+echo "→ Checking PHP syntax..."
+for FILE in $STAGED_FILES; do
+    php -l "$FILE" > /dev/null 2>&1
+    if [ $? -ne 0 ]; then
+        echo "❌ PHP syntax error in $FILE"
+        exit 1
+    fi
+done
+
+# Run PHP_CodeSniffer
+echo "→ Running PHP_CodeSniffer..."
+if ! composer lint -- $STAGED_FILES; then
+    echo "❌ Code style issues found. Run 'composer lint:fix' to auto-fix."
+    exit 1
+fi
+
+# Run PHPStan (fast mode)
+echo "→ Running PHPStan..."
+if ! composer analyse -- $STAGED_FILES; then
+    echo "❌ Static analysis issues found."
+    exit 1
+fi
+
+echo "✅ All checks passed!"
+exit 0

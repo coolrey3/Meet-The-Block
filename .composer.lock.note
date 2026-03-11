@@ -1,0 +1,63 @@
+# Composer Lock File Note
+
+The `composer.lock` file is NOT committed to this repository because it requires PHP and Composer to generate.
+
+## Why composer.lock is Important
+
+The lock file ensures all developers and CI/CD systems use the exact same dependency versions, providing:
+- **Reproducible builds**: Everyone gets identical dependencies
+- **Version consistency**: Prevents "works on my machine" issues
+- **Security**: Known working versions with specific security patches
+
+## Generating composer.lock
+
+After cloning this repository, run:
+
+```bash
+composer install
+```
+
+This will:
+1. Read `composer.json` requirements
+2. Resolve all dependencies
+3. Create `composer.lock` with exact versions
+4. Install dependencies to `vendor/`
+
+## First-Time Setup
+
+```bash
+# Install dependencies and generate lock file
+composer install
+
+# Setup Git hooks (optional but recommended)
+./scripts/setup-hooks.sh
+
+# Verify everything works
+composer test
+```
+
+Or use the Makefile:
+```bash
+make init
+make test
+```
+
+## CI/CD Note
+
+GitHub Actions CI/CD will automatically generate `composer.lock` during the build process if it's missing.
+
+## Should I Commit composer.lock?
+
+**YES** - For production applications
+**NO** - For libraries and packages
+
+This project is an application, so `composer.lock` SHOULD be committed once generated. However, it requires PHP/Composer which may not be available on all systems during initial commits.
+
+## After Your First Install
+
+Once you've run `composer install` and have a `composer.lock` file, commit it:
+
+```bash
+git add composer.lock
+git commit -m "chore: add composer.lock for dependency locking"
+```

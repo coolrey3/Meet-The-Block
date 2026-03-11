@@ -8,7 +8,11 @@
     },
     "require-dev": {
         "phpunit/phpunit": "^9.6",
-        "squizlabs/php_codesniffer": "^3.7"
+        "squizlabs/php_codesniffer": "^3.7",
+        "phpstan/phpstan": "^1.10",
+        "vimeo/psalm": "^5.18",
+        "phpmd/phpmd": "^2.14",
+        "friendsofphp/php-cs-fixer": "^3.40"
     },
     "autoload": {
         "psr-4": {
@@ -24,6 +28,23 @@
         "test": "phpunit",
         "test:coverage": "phpunit --coverage-html coverage",
         "lint": "phpcs --standard=PSR12 src/ tests/",
-        "lint:fix": "phpcbf --standard=PSR12 src/ tests/"
+        "lint:fix": "phpcbf --standard=PSR12 src/ tests/",
+        "analyse": "phpstan analyse src tests --level=max",
+        "psalm": "psalm --show-info=true",
+        "phpmd": "phpmd src,tests text cleancode,codesize,controversial,design,naming,unusedcode",
+        "cs-fix": "php-cs-fixer fix",
+        "quality": [
+            "@lint",
+            "@analyse",
+            "@psalm"
+        ],
+        "check-all": [
+            "@quality",
+            "@test"
+        ]
+    },
+    "config": {
+        "sort-packages": true,
+        "optimize-autoloader": true
     }
 }
