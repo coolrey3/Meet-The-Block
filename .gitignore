@@ -1,0 +1,46 @@
+# Vendor directory (Composer)
+/vendor/
+composer.phar
+
+# PHPUnit
+/phpunit.xml
+/.phpunit.cache/
+/.phpunit.result.cache
+
+# IDE files
+.idea/
+.vscode/
+*.sublime-project
+*.sublime-workspace
+.DS_Store
+
+# Environment files
+.env
+.env.local
+.env.*.local
+
+# Log files
+*.log
+logs/
+
+# Cache
+/cache/
+*.cache
+
+# Build artifacts
+/build/
+/dist/
+
+# Coverage reports
+/coverage/
+clover.xml
+phpunit-coverage.xml
+
+# OS files
+Thumbs.db
+.DS_Store
+
+# Temporary files
+*.tmp
+*.temp
+*~
